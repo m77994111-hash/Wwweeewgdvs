@@ -1,190 +1,286 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Muhammad Moosa Khan — Inventor of Data Uploading</title>
-  <style>
-    :root {
-      --bg: #0f1724;
-      --card: #0b1220;
-      --accent: #06b6d4;
-      --muted: #94a3b8;
-      --radius: 16px;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-    }
-    * { box-sizing: border-box; }
-    html, body {
-      height: 100%;
-      margin: 0;
-      background: linear-gradient(180deg, #071029 0%, #081426 50%);
-      color: #e6eef6;
-    }
-    .container {
-      max-width: 1000px;
-      margin: 48px auto;
-      padding: 24px;
-    }
-    header {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-    .logo {
-      width: 84px;
-      height: 84px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--accent), #7c3aed);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 22px;
-      box-shadow: 0 6px 18px rgba(4, 8, 15, 0.6);
-    }
-    h1 { margin: 0; font-size: 28px; line-height: 1.05; }
-    p.lead { margin: 6px 0 0; color: var(--muted); }
-    .hero {
-      display: grid;
-      grid-template-columns: 1fr 340px;
-      gap: 24px;
-      margin-top: 26px;
-    }
-    .card {
-      background: var(--card);
-      padding: 20px;
-      border-radius: var(--radius);
-      box-shadow: 0 8px 30px rgba(2, 6, 12, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.03);
-    }
-    .about h2 { margin-top: 0; }
-    .badge {
-      display: inline-block;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(6,182,212,0.12), rgba(124,58,237,0.08));
-      color: var(--accent);
-      font-weight: 600;
-      border: 1px solid rgba(6,182,212,0.08);
-    }
-    .timeline { margin-top: 12px; }
-    .event {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      padding: 12px 0;
-      border-top: 1px dashed rgba(255,255,255,0.02);
-    }
-    .event:first-child { border-top: 0; }
-    .dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--accent);
-      margin-top: 6px;
-    }
-    .meta { color: var(--muted); font-size: 13px; }
-    .photo img {
-      width: 100%;
-      height: auto;
-      border-radius: 12px;
-    }
-    footer {
-      margin-top: 28px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-    }
-    @media (max-width:880px) {
-      .hero { grid-template-columns: 1fr; }
-      .logo { width: 64px; height: 64px; font-size: 18px; }
-    }
-    .btn {
-      background: linear-gradient(90deg,var(--accent),#7c3aed);
-      padding: 10px 14px;
-      border-radius: 12px;
-      color: #02121a;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-    }
-    .muted { color: var(--muted); }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Fire - Web Overlay Hack</title>
+    <style>
+        /* RESET & BASE */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: rgba(0, 0, 0, 0.3); /* Semi-transparent background */
+            color: white;
+            user-select: none;
+        }
+
+        /* OVERLAY CONTAINER */
+        .overlay-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        /* CROSSHAIR */
+        .crosshair {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            pointer-events: none;
+        }
+        .crosshair::before, .crosshair::after {
+            content: '';
+            position: absolute;
+            background-color: #00ffea;
+            box-shadow: 0 0 5px #00ffea;
+        }
+        .crosshair::before {
+            top: 50%; left: 0;
+            width: 100%; height: 2px;
+            transform: translateY(-50%);
+        }
+        .crosshair::after {
+            top: 0; left: 50%;
+            width: 2px; height: 100%;
+            transform: translateX(-50%);
+        }
+
+        /* HEALTH BAR (Bottom Left) */
+        .health-section {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .bar-container {
+            width: 200px;
+            height: 10px;
+            background: rgba(0,0,0,0.6);
+            border: 1px solid #333;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%;
+            width: 75%; /* Initial Value */
+            transition: width 0.5s ease;
+        }
+        .health-fill { background: linear-gradient(90deg, #ff4444, #ff8800); }
+        .armor-fill { background: linear-gradient(90deg, #4444ff, #8888ff); }
+        .label {
+            font-size: 12px;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px black;
+            margin-bottom: 2px;
+        }
+
+        /* GOLD COINS (Top Right) */
+        .coin-section {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: 1px solid #ffd700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .coin-icon {
+            width: 20px;
+            height: 20px;
+            background: #ffd700;
+            border-radius: 50%;
+            box-shadow: 0 0 5px #ffd700;
+        }
+        .coin-count {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        /* MINIMAP (Top Left) */
+        .minimap {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 100px;
+            height: 100px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            overflow: hidden;
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/World_map_blank_without_borders.svg/200px-World_map_blank_without_borders.svg.png'); /* Placeholder */
+            background-size: cover;
+            background-position: center;
+        }
+        .dot {
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 6px; height: 6px;
+            background: #00ff00;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* SETTINGS BUTTON */
+        .settings-btn {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid white;
+            padding: 5px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+        .settings-btn:hover { background: rgba(255, 255, 255, 0.4); }
+
+        /* INSTRUCTIONS OVERLAY */
+        .instructions {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 100;
+        }
+        .instructions h1 { color: #ff8800; }
+        .instructions p { max-width: 400px; text-align: center; line-height: 1.5; }
+        .start-btn {
+            margin-top: 20px;
+            padding: 10px 30px;
+            background: #ff8800;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="logo">MMK</div>
-      <div>
-        <h1>Muhammad Moosa Khan — <span class="badge">Inventor of Data Uploading</span></h1>
-        <p class="lead">A tribute page celebrating the contributions of Muhammad Moosa Khan to the world of data transfer and storage.</p>
-      </div>
-    </header>
 
-    <main class="hero">
-      <section class="card about">
-        <h2>About</h2>
-        <p class="muted">
-          This page highlights the notable achievements attributed to
-          <strong>Muhammad Moosa Khan</strong>, showcasing a timeline of milestones and a short biography.
-          Use this template as a starting point — you can edit text, add images, or change styles.
+    <!-- INSTRUCTIONS SCREEN -->
+    <div class="instructions" id="instructions">
+        <h1>FREE FIRE WEB OVERLAY</h1>
+        <p>
+            1. Open this file in Chrome/Edge.<br>
+            2. Click "START OVERLAY".<br>
+            3. The overlay will appear on top of your browser.<br>
+            4. To see it in-game, use "Picture-in-Picture" mode on a video, 
+            or use a tool like <strong>Spacedesk</strong> to mirror your browser to a second screen.
         </p>
+        <button class="start-btn" onclick="startOverlay()">START OVERLAY</button>
+    </div>
 
-        <div class="timeline">
-          <div class="event">
-            <div class="dot"></div>
-            <div>
-              <div style="font-weight:700">Concept & Early Research</div>
-              <div class="meta">Studied the fundamentals of high-throughput data transfer, network protocols, and efficient storage mechanisms.</div>
-            </div>
-          </div>
+    <!-- MAIN OVERLAY CONTENT -->
+    <div class="overlay-container" id="overlay">
+        
+        <!-- Crosshair -->
+        <div class="crosshair"></div>
 
-          <div class="event">
-            <div class="dot"></div>
-            <div>
-              <div style="font-weight:700">Prototype Development</div>
-              <div class="meta">Built early prototypes and demos demonstrating fast, reliable data uploading techniques.</div>
-            </div>
-          </div>
-
-          <div class="event">
-            <div class="dot"></div>
-            <div>
-              <div style="font-weight:700">Public Demonstration</div>
-              <div class="meta">Released demos and technical write-ups to share ideas with the community.</div>
-            </div>
-          </div>
+        <!-- Minimap -->
+        <div class="minimap">
+            <div class="dot" id="player-dot"></div>
         </div>
-      </section>
 
-      <aside class="card">
-        <div style="display:flex;flex-direction:column;gap:12px">
-          <div style="text-align:center">
-            <div class="photo">
-              <img src="your-image.jpg" alt="Muhammad Moosa Khan Portrait">
-            </div>
-            <div class="muted" style="margin-top:8px">Muhammad Moosa Khan — Inventor of Data Uploading</div>
-          </div>
-
-          <div>
-            <h3 style="margin:8px 0 6px">Quick Facts</h3>
-            <ul style="margin:0 0 8px 18px;color:var(--muted)">
-              <li>Field: Data Transfer & Storage</li>
-              <li>Notable work: High-speed upload methods</li>
-              <li>Location: —</li>
-            </ul>
-          </div>
+        <!-- Coin Counter -->
+        <div class="coin-section">
+            <div class="coin-icon"></div>
+            <span class="coin-count" id="coin-value">1,240,500</span>
         </div>
-      </aside>
-    </main>
 
-    <footer>
-      © <span id="year"></span> Muhammad Moosa Khan — Tribute site
-    </footer>
-  </div>
+        <!-- Health & Armor Bars -->
+        <div class="health-section">
+            <div>
+                <div class="label">HEALTH</div>
+                <div class="bar-container">
+                    <div class="bar-fill health-fill" id="health-bar"></div>
+                </div>
+            </div>
+            <div>
+                <div class="label">ARMOR</div>
+                <div class="bar-container">
+                    <div class="bar-fill armor-fill" id="armor-bar"></div>
+                </div>
+            </div>
+        </div>
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+        <!-- Settings Toggle -->
+        <button class="settings-btn" onclick="toggleVisibility()">TOGGLE VISIBILITY</button>
+    </div>
+
+    <script>
+        // DOM Elements
+        const instructions = document.getElementById('instructions');
+        const overlay = document.getElementById('overlay');
+        const healthBar = document.getElementById('health-bar');
+        const armorBar = document.getElementById('armor-bar');
+        const coinValue = document.getElementById('coin-value');
+        const playerDot = document.getElementById('player-dot');
+
+        // Start Overlay (Hides instructions, makes background transparent)
+        function startOverlay() {
+            instructions.style.display = 'none';
+            document.body.style.backgroundColor = 'transparent'; // Key for overlay effect
+            animateValues();
+            moveDot();
+        }
+
+        // Toggle Visibility (Press button to hide/show)
+        function toggleVisibility() {
+            if (overlay.style.opacity === '0') {
+                overlay.style.opacity = '1';
+            } else {
+                overlay.style.opacity = '0';
+            }
+        }
+
+        // Animate Health, Armor, and Coins to make it look "Live"
+        function animateValues() {
+            setInterval(() => {
+                // Randomize Health (70-100%)
+                const health = Math.floor(Math.random() * 30) + 70;
+                healthBar.style.width = health + '%';
+
+                // Randomize Armor (40-90%)
+                const armor = Math.floor(Math.random() * 50) + 40;
+                armorBar.style.width = armor + '%';
+
+                // Slowly increase coins
+                let currentCoins = parseInt(coinValue.innerText.replace(',', ''));
+                currentCoins += Math.floor(Math.random() * 50);
+                coinValue.innerText = currentCoins.toLocaleString();
+
+            }, 1500); // Update every 1.5 seconds
+        }
+
+        // Animate Minimap Dot
+        function moveDot() {
+            setInterval(() => {
+                const x = Math.random() * 80 + 10; // 10% to 90%
+                const y = Math.random() * 80 + 10;
+                playerDot.style.left = x + '%';
+                playerDot.style.top = y + '%';
+            }, 2000);
+        }
+    </script>
 </body>
 </html>
